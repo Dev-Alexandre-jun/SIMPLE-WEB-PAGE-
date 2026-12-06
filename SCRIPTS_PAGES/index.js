@@ -33,8 +33,8 @@ function NAVEGATION_MENU(){
 const links = {
   url: [
     "https://github.com/Dev-Alexandre-jun",
-    "https://www.instagram.com/spancer_7of?igsh=cHUyeW96bTBrdzF3",
-    "https://open.spotify.com/user/31cincg4uulmkw5zchqothoamopq?si=TOBHTxocSXiYNz4RMJSkVg"
+    "https://www.instagram.com/_dos_ultimos_?knvt=cHUyeW96bTBrdzF3&utm_source=qr",
+    "https://open.spotify.com/user/31j5qwyjzygx7r6xxr4ajzna7elm?si=VCotIXtpRI2dJcyU7ioqyA&utm_source=copy-link"
   ]
 };
 
