@@ -1,13 +1,8 @@
 /*NOT RESPONSIVE - COMPUTER SCREENS */
 
-function loaded(){
-  const screen = window.innerWidth;
-  if (screen >= 1024) {
-  alert("[ERROR] - SCREEN VALUE WIDTH 1024px - NOT RESPONSIVE - PROJECT MOBILE");
-}};
-document.addEventListener("DOMContentLoaded", loaded);
+/*NOT RESPONSIVE - COMPUTER SCREENS */
 
-const API = "https://jsonplaceholder.typicode.com/posts";
+const API = "https://jsonplaceholder.typicode.com";
 
 const container_posts_api = document.getElementById("posts");
 const btn_alt = document.getElementById("alt");
@@ -24,17 +19,33 @@ const string_values = [
 
 let alt = true;
 
+const postSelectId = new URLSearchParams(window.location.search);
+const id = Number(postSelectId.get("id"));
+
+async function req(prs){
+  try {
+   const req = await fetch(`${API}/${prs}`);
+   if(!req.ok){
+     throw new Error(`[ERROR - Connection failed HTTP REQUEST] ${req.status}`)
+   };
+   return req;
+  }catch(err){
+    console.error("[ERROR]", err);
+  }finally{
+    console.log("Operation sucess");
+  };
+};
 async function selectPosts() {
   try {
-    const res = await fetch(API);
+    const res = await req("/posts");
     
     if (!res.ok) {
       throw new Error(`[ERROR - Connection failed HTTP REQUEST] ${res.status}`);
     };
     
     const data = await res.json();
+    const container =  document.createDocumentFragment();
     data.forEach((post) => {
-      const container = document.createElement("div");
       const title = document.createElement("h1");
       const body = document.createElement("p");
       const link = document.createElement("a");
@@ -43,7 +54,7 @@ async function selectPosts() {
       body.innerText = post.body;
       
       link.innerText = "visualizar";
-      link.setAttribute("href", `/post.html?id=${post.id}`);
+      link.href =  `?id=${post.id}`;
       
       container.appendChild(title);
       container.appendChild(body);
@@ -56,9 +67,44 @@ async function selectPosts() {
   };
 };
 
+async function allPosts(id){
+  try {
+  const [posts, comments] = await Promise.all([
+    req(`/posts/${id}`),
+    req(`/posts/${id}/comments`)
+  ])
+  if((!posts.ok) || (!comments.ok)){
+    throw new Error(`[ERROR Connection failed HTTP REQUEST] - ${posts.status} ${comments.status}`)
+  };
+  const [dataPosts, dataComments] = await Promise.all([
+    posts.json(),
+    comments.json()
+  ])
+  const pstBody = document.createElement("p");
+  pstBody.innerHTML = dataPosts.body;
+  document.body.appendChild(pstBody);
+  
+  dataComments.forEach((prop) => {
+    const name = document.createElement("p");
+    const email = document.createElement("h5");
+    const cmsBody = document.createElement("p");
+    name.innerHTML = prop.name;
+    email.innerHTML = prop.email;
+    cmsBody.innerHTML = prop.body;
+    document.body.append(email, cmsBody);
+  });
+  }catch(err){
+    console.error("[ERROR]");
+  }finally{
+    console.log("Operation success");
+  };
+};
+
+id > 0 ? allPosts(id) : selectPosts();
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  
+ 
   const name = document.querySelector("#user-name");
   const age = document.querySelector("#user-age");
   const comment = document.querySelector("#user-description");
@@ -149,5 +195,3 @@ btn_alt.addEventListener("click", () => {
   
   alt = !alt;
 });
-
-selectPosts();
