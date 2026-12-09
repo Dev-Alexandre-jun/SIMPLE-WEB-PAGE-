@@ -20,7 +20,7 @@ const string_values = [
 let alt = true;
 
 const postSelectId = new URLSearchParams(window.location.search);
-const id = Number(postSelectId.get("id"));
+const id = parseInt(postSelectId.get("id"));
 
 async function req(prs){
   try {
