@@ -66,7 +66,7 @@ async function allPosts(id){
   ])
   const pstBody = document.createElement("p");
   pstBody.innerHTML = dataPosts.body;
-  document.body.appendChild(pstBody);
+  container_posts_api.appendChild(pstBody);
  
   dataComments.forEach((post) => {
    container_posts_api.innerHTML += `<h1>${post.name}</h1><strong><p>${post.email}</p></strong><p>${post.body}</p>`;
