@@ -11,7 +11,7 @@ header {
   padding: 20px;
   text-align: center;
 }
-a {
+a, .link-exit-post {
   display: inline-block;
   text-decoration: none;
   font-weight: bold;
@@ -20,7 +20,12 @@ a {
   border-radius: 8px;
   background-color: var(--color-lg);
   color: var(--color-b);
+  letter-spacing: 3px;
   padding: 4px 10px;
+}
+#sub-title > .link-exit-post {
+  -webkit-text-stroke: 0.5px var(--color-b);
+  text-align: center;
 }
 #sub-title {
   width: 100%;
@@ -32,7 +37,6 @@ a {
   font-size: clamp(16px, 4vw, 24px);
   text-shadow: 2px 5px 8px var(--color-w);
   box-shadow: 2px 5px 8px var(--color-b);
-  -webkit-text-stroke: 0.5px var(--color-b);
   padding: 10px;
 }
 #alt {
