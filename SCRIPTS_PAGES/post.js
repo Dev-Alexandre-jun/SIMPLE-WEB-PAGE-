@@ -1,7 +1,5 @@
 /*NOT RESPONSIVE - COMPUTER SCREENS */
 
-/*NOT RESPONSIVE - COMPUTER SCREENS */
-
 const API = "https://jsonplaceholder.typicode.com";
 
 const container_posts_api = document.getElementById("posts");
@@ -44,23 +42,9 @@ async function selectPosts() {
     };
     
     const data = await res.json();
-    const container =  document.createDocumentFragment();
+    
     data.forEach((post) => {
-      const title = document.createElement("h1");
-      const body = document.createElement("p");
-      const link = document.createElement("a");
-      
-      title.innerText = post.title;
-      body.innerText = post.body;
-      
-      link.innerText = "visualizar";
-      link.href =  `?id=${post.id}`;
-      
-      container.appendChild(title);
-      container.appendChild(body);
-      container.appendChild(link);
-      
-      container_posts_api.appendChild(container);
+     container_posts_api.innerHTML += `<h1>${post.title}</h1><p>${post.body}<p><a href="?id=${post.id}">Visuzalizar</a>`;
     });
   } catch (err) {
     console.error("[ERROR]", err);
@@ -83,15 +67,9 @@ async function allPosts(id){
   const pstBody = document.createElement("p");
   pstBody.innerHTML = dataPosts.body;
   document.body.appendChild(pstBody);
-  
-  dataComments.forEach((prop) => {
-    const name = document.createElement("p");
-    const email = document.createElement("h5");
-    const cmsBody = document.createElement("p");
-    name.innerHTML = prop.name;
-    email.innerHTML = prop.email;
-    cmsBody.innerHTML = prop.body;
-    document.body.append(email, cmsBody);
+ 
+  dataComments.forEach((post) => {
+   container_posts_api.innerHTML += `<h1>${post.name}</h1><strong><p>${post.email}</p></strong><p>${post.body}</p>`;
   });
   }catch(err){
     console.error("[ERROR]");
@@ -128,17 +106,19 @@ form.addEventListener("submit", async (event) => {
    name_failed.classList.remove("failed");
    age_failed.classList.remove("failed");
    check_failed.classList.remove("failed");
-   
+
    if(value_name.trim() === "" || !nameRegex.test(value_name)){
      name.classList.add("error");
      name_failed.classList.add("failed");
      vld = false;
    };
+  
    if(value_age.trim() === "" || isNaN(value_age) || Number(value_age) > 75){
      age.classList.add("error");
      age_failed.classList.add("failed");
      vld = false;
    };
+   
    if(!value_check){
      check.classList.add("error");
      check_failed.classList.add("failed");
@@ -146,22 +126,15 @@ form.addEventListener("submit", async (event) => {
    };
    
   if (!vld) return;
-  
-  const post_data = {
-    name: value_name,
-    age: value_age,
-    comment: value_comment
-  };
-  
+ 
   try {
-    const post_res = await fetch(API, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(post_data)
-    });
-    
+    const post_res = await fetch(`${API}/posts`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        }, body: JSON.stringify({name: value_name, age: value_age, comment: value_comment})
+      })
+   
     if (!post_res.ok) {
       throw new Error(`[ERROR - POST FAILED] ${post_res.status}`);
     };
